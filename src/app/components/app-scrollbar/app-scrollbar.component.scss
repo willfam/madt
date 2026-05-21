@@ -1,0 +1,19 @@
+@use 'variables' as *;
+
+ng-scrollbar {
+    @include scrollbar;
+}
+
+::ng-deep {
+    .scrollbar-track {
+        @include scrollbar-track;
+    }
+
+    .scrollbar-thumb {
+        @include scrollbar-thumb;
+    }
+
+    .scrollbar-button {
+        @include scrollbar-button;
+    }
+}

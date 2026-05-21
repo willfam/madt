@@ -1,0 +1,42 @@
+// Karma configuration file
+// Uses @angular/build (v20) plugin path
+
+module.exports = function (config) {
+    config.set({
+        basePath: '',
+        frameworks: ['jasmine', '@angular-devkit/build-angular'],
+        plugins: [
+            require('karma-jasmine'),
+            require('karma-chrome-launcher'),
+            require('karma-jasmine-html-reporter'),
+            require('karma-coverage'),
+            require('@angular/build/plugins/karma'),
+        ],
+        client: {
+            jasmine: {
+                defaultTimeoutInterval: 60000,
+            },
+            clearContext: false,
+        },
+        jasmineHtmlReporter: {
+            suppressAll: true,
+        },
+        coverageReporter: {
+            dir: require('path').join(__dirname, './coverage/madt'),
+            subdir: '.',
+            reporters: [{ type: 'html' }, { type: 'text-summary' }],
+        },
+        reporters: ['progress', 'kjhtml'],
+        browsers: ['ChromeHeadless'],
+        customLaunchers: {
+            ChromeHeadless: {
+                base: 'Chrome',
+                flags: ['--headless', '--disable-gpu', '--no-sandbox', '--remote-debugging-port=9222'],
+            },
+        },
+        restartOnFileChange: true,
+        browserNoActivityTimeout: 120000,
+        browserDisconnectTimeout: 30000,
+        browserDisconnectTolerance: 3,
+    });
+};

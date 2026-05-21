@@ -1,0 +1,81 @@
+@use 'variables' as *;
+
+.display-audit-page {
+    text-align: center;
+    height: 100%;
+    padding: 0 20px;
+
+    .loading {
+        @include flex-center;
+        flex-direction: column;
+        height: 100%;
+
+        > div {
+            font-size: 40px;
+            font-weight: $font-weight-bold;
+            margin-top: 20px;
+            @include dot-loading;
+        }
+
+        .loader {
+            @include spinner;
+        }
+    }
+
+    .title {
+        margin-bottom: 20px;
+        font-size: 32px;
+        font-weight: $font-weight-bold;
+    }
+
+    ng-scrollbar {
+        @include scrollbar;
+    }
+
+    ::ng-deep {
+        .scrollbar-track {
+            @include scrollbar-track;
+        }
+        .scrollbar-thumb {
+            @include scrollbar-thumb;
+        }
+        .scrollbar-button {
+            @include scrollbar-button;
+        }
+    }
+
+    .table {
+        width: 100%;
+
+        th {
+            border-right: 1px solid $madt-bg-dark-2;
+        }
+
+        th,
+        tr {
+            font-size: 28px;
+            text-align: left;
+        }
+
+        th {
+            width: 480px;
+            text-align: left;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            border-left: 1px solid $madt-bg-dark-2;
+        }
+
+        tr:nth-child(odd) > th,
+        tr:nth-child(odd) > td {
+            background-color: $madt-bg-dark-2;
+        }
+
+        tr:nth-child(even) > th,
+        tr:nth-child(even) > td {
+            background-color: $madt-bg-dark-3;
+        }
+    }
+}
